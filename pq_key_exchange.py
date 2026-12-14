@@ -205,7 +205,10 @@ def main():
             pt = cipher.decrypt(ct)
             print(f"  Plaintext  : {msg.decode('utf-8')}")
             print(f"  Ciphertext : {ct.hex()[:64]}...")
-            print(f"  Decrypted  : {pt.decode('utf-8')}")
+            print(f"  Decrypted  : {pt.decode('utf-8', errors='replace')}")
+            if pt != msg:
+                print("\033[91m[FAILURE] Decrypted text does not match plaintext!\033[0m")
+                return 1
             print("\033[92m[PASS] Integrated verification successful!\033[0m")
         except (ImportError, OSError):
             print("  (cipher.py not found in path, skipping integration test)")
